@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h3-sparse-attn"
+version = "0.1.0"
+description = "Block-sparse attention for the MiniMax H3 video DiT"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vimanyu Taneja", email = "taneja.vimanyu@gmail.com" }]
+keywords = ["attention", "sparse-attention", "cuda", "triton", "diffusion", "video-generation", "minimax-h3"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: GPU :: NVIDIA CUDA",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["torch>=2.6", "triton>=3.2", "diffusers>=0.40", "ninja"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/Occipital-Labs/h3-sparse-attn"
+Repository = "https://github.com/Occipital-Labs/h3-sparse-attn"
+Issues = "https://github.com/Occipital-Labs/h3-sparse-attn/issues"
+
+[tool.setuptools.packages.find]
+include = ["h3_sparse_attn*"]
+
+[tool.setuptools.package-data]
+h3_sparse_attn = ["csrc/*.cu"]
+
+[tool.ruff]
+line-length = 120
